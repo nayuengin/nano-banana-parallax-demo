@@ -1,0 +1,19 @@
+# Intermediate 4K RAW PNG plates and layers (excluded from production & GitHub Pages)
+work/
+
+# Playwright QA captures, bounding boxes JSON, and QA reports
+qa-captures/
+qa-out/
+
+# Local environment files and secrets
+.env
+.env.*
+
+# Node dependencies / logs
+node_modules/
+npm-debug.log*
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>森の奥へ</title>
+  <meta name="description" content="霧の森の入口から星空まで、スクロールで進む 4K の多層パララックス。Gemini Nano Banana 3 で生成した絵を重ねています。">
+  <meta name="theme-color" content="#0d1a15">
+  <link rel="preload" href="./assets/fonts/shippori-b1-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/shippori-b1-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header is-hidden" id="site-header" inert>
+    <a class="brand-mark" href="#" data-action="top">森の奥へ</a>
+    <button class="cta" type="button" data-action="notes">制作ノート</button>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="scene" id="scene-s1">
+        <img class="layer" id="s1-scene" src="./assets/layers/s1-scene-3840.webp" width="3840" height="2160" alt="霧の立つ古い森の入口。苔の小道が奥の淡い光へ続いている。">
+        <h1 class="cover-title" id="cover-title">森の奥へ</h1>
+        <img class="layer" id="s1-mid" src="./assets/layers/s1-mid-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="s1-near" src="./assets/layers/s1-near-3840.webp" width="3840" height="2160" alt="">
+        <p class="cover-line" id="cover-line">朝霧が残るうちに、古い森へ入ります。</p>
+      </div>
+
+      <div class="scene" id="scene-s2">
+        <img class="layer" id="s2-scene" data-src="./assets/layers/s2-scene-3840.webp" width="3840" height="2160" alt="澄んだ小川に沿って、苔むした石の小道が霧の奥へ続いている。">
+        <img class="layer" id="s2-mid" data-src="./assets/layers/s2-mid-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="s2-near" data-src="./assets/layers/s2-near-3840.webp" width="3840" height="2160" alt="">
+        <div class="copy copy-s2" id="copy-s2">
+          <h2>水の音についていく</h2>
+          <p>苔の小道は、澄んだ小川に沿って奥へ続いています。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="scene-s4">
+        <img class="layer" id="s4-scene" data-src="./assets/layers/s4-scene-3840.webp" width="3840" height="2160" alt="木漏れ日の差す森の広場。苔むした切り株のまわりに光の粒が漂い、小さな白い花が咲いている。">
+        <img class="layer" id="s4-mid" data-src="./assets/layers/s4-mid-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="s4-near" data-src="./assets/layers/s4-near-3840.webp" width="3840" height="2160" alt="">
+        <div class="copy copy-s4" id="copy-s4">
+          <h2>光の粒が舞う広場</h2>
+          <p>木漏れ日のなかで、舞い上がった花粉がきらきら光っています。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="scene-s3">
+        <img class="layer" id="s3-scene" data-src="./assets/layers/s3-scene-3840.webp" width="3840" height="2160" alt="大樹の根が絡み合ってできたトンネル。出口の先に明るい広場が見える。">
+        <img class="layer" id="s3-near" data-src="./assets/layers/s3-near-3840.webp" width="3840" height="2160" alt="">
+        <div class="copy copy-s3" id="copy-s3">
+          <h2>大樹の根をくぐる</h2>
+          <p>絡み合った根のトンネルの先に、明るい場所が見えます。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="scene-s5">
+        <img class="layer" id="s5-scene" data-src="./assets/layers/s5-scene-3840.webp" width="3840" height="2160" alt="苔の窪地にある澄んだ泉。水面に木々と夕方の空が映っている。">
+        <img class="layer" id="s5-mid" data-src="./assets/layers/s5-mid-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="s5-near" data-src="./assets/layers/s5-near-3840.webp" width="3840" height="2160" alt="">
+        <div class="copy copy-s5" id="copy-s5">
+          <h2>森を映す泉</h2>
+          <p>風がやむと、水面にもうひとつの森が現れます。</p>
+        </div>
+      </div>
+
+      <div class="scene" id="scene-s6">
+        <img class="layer" id="s6-scene" data-src="./assets/layers/s6-scene-3840.webp" width="3840" height="2160" alt="森の梢の上に広がる薄暮の空。地平に残照が残り、上空の藍色に最初の星が出ている。">
+        <img class="layer" id="s6-mid" data-src="./assets/layers/s6-mid-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="s6-near" data-src="./assets/layers/s6-near-3840.webp" width="3840" height="2160" alt="">
+        <div class="copy copy-s6" id="copy-s6">
+          <h2>こずえを抜けて、夜空へ</h2>
+          <p>夕焼けが藍色に変わり、最初の星が見えてきました。</p>
+          <div class="actions">
+            <button class="cta cta-solid" type="button" data-action="notes">制作ノート</button>
+            <button class="cta" type="button" data-action="top">もう一度歩く</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wipes">
+        <img class="layer" id="t1-wipe" data-src="./assets/layers/t1-wipe-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="t2-wipe" data-src="./assets/layers/t2-wipe-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="t4-wipe" data-src="./assets/layers/t4-wipe-3840.webp" width="3840" height="2160" alt="">
+        <img class="layer" id="t5-wipe" data-src="./assets/layers/t5-wipe-3840.webp" width="3840" height="2160" alt="">
+      </div>
+    </div>
+    <div class="stage-loader" id="stage-loader">
+      <p id="loader-text" role="status">読み込んでいます</p>
+      <button class="cta" id="loader-reload" type="button" data-action="reload" hidden>再読み込み</button>
+    </div>
+  </div>
+
+  <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+  <dialog class="notes" id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">制作ノート</h2>
+    <p>この森は Gemini Nano Banana 3 で生成した 4K の絵を重ねてつくりました。</p>
+    <p>場面ごとに奥、中ほど、手前の 3 枚の絵を用意し、手前の 2 枚は背景が透けた画像にしています。スクロールに合わせて、3 枚を違う速さで動かしています。</p>
+    <p>制作には Google の demolab で公開されている nano-banana-parallax スキルを使いました。文字が読めるかどうかは、画面のスクリーンショットからコントラストを自動で確かめています。</p>
+    <p>画像はすべて AI で生成したものです。</p>
+    <p class="credit">制作: nayuengin</p>
+    <form method="dialog">
+      <button class="cta" type="submit">閉じる</button>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

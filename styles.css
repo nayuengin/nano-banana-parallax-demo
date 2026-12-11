@@ -1,0 +1,429 @@
+@font-face {
+  font-family: "Shippori Mincho B1";
+  src: url("./assets/fonts/shippori-b1-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shippori Mincho B1";
+  src: url("./assets/fonts/shippori-b1-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0d1a15;
+  --ink-light: #efe9d8;
+  --ink-dark: #13211b;
+  --paper: #f1ecdf;
+  --moss: #2c4a35;
+  --moss-hover: #365a41;
+  --muted: #4c5a51;
+  --focus: #e3c77a;
+  --veil-dark: rgb(10 18 14 / 0.58);
+  --veil-light: rgb(241 236 223 / 0.66);
+  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --z-header: 20;
+  --z-loader: 30;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink-light);
+  -webkit-font-smoothing: antialiased;
+}
+
+.is-shot *,
+.is-shot *::before {
+  transition: none !important;
+}
+
+/* Fixed stage over a tall scroll track; JS maps scroll progress p to every transform. */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--bg);
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.7778cqh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+
+.scene,
+.wipes {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  visibility: hidden;
+}
+
+/* The wipe container spans the frame above every scene; it must not swallow clicks on the finale buttons. */
+.wipes {
+  pointer-events: none;
+}
+
+#scene-s1 {
+  visibility: visible;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer[data-src] {
+  visibility: hidden;
+}
+
+.scroll-track {
+  height: 1200vh;
+}
+
+/* Cover: the title sits between s1-scene and s1-mid so the giant trunk overlaps its last glyph. */
+.cover-title {
+  position: absolute;
+  left: 25.3%;
+  top: max(8.5%, calc((100% - 100cqh) / 2 + 8cqh));
+  margin: 0;
+  font-size: clamp(3.5rem, min(11cqw, 18cqh), 11rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--ink-light);
+}
+
+.cover-line {
+  position: absolute;
+  left: 25.7%;
+  top: calc(max(8.5%, calc((100% - 100cqh) / 2 + 8cqh)) + clamp(3.5rem, min(11cqw, 18cqh), 11rem) * 1.2);
+  margin: 0;
+  max-width: 9.8em;
+  font-size: clamp(1.5rem, min(2cqw, 3.4cqh), 2.125rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+  color: var(--ink-light);
+}
+
+/* Chapter copy: placed in frame coordinates over each plate's measured calm pocket. */
+.copy {
+  position: absolute;
+  width: max-content;
+  max-width: min(46%, 48em);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  isolation: isolate;
+  --ink: var(--ink-light);
+  --veil: var(--veil-dark);
+}
+
+.copy h2 {
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  font-size: clamp(1.75rem, min(3.3cqw, 5.6cqh), 3.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+.copy p {
+  margin: 0.7em 0 0;
+  width: max-content;
+  max-width: 15.5em;
+  font-size: clamp(1.0625rem, min(1.34cqw, 2.4cqh), 1.375rem);
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+.copy-s2 {
+  --ink: var(--ink-dark);
+  --veil: var(--veil-light);
+  left: max(7%, calc((100% - 100cqw) / 2 + 5cqw));
+  top: max(14%, calc((100% - 100cqh) / 2 + 13cqh));
+}
+
+.copy-s3 {
+  left: max(6.5%, calc((100% - 100cqw) / 2 + 5cqw));
+  top: 28%;
+}
+
+.copy-s4 {
+  --ink: var(--ink-dark);
+  --veil: var(--veil-light);
+  left: 23.5%;
+  top: 29%;
+}
+
+.copy-s5 {
+  left: max(6.5%, calc((100% - 100cqw) / 2 + 5cqw));
+  top: max(14%, calc((100% - 100cqh) / 2 + 13cqh));
+}
+
+.copy-s6 {
+  left: 50%;
+  top: max(14%, calc((100% - 100cqh) / 2 + 13cqh));
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.copy-s6 h2,
+.copy-s6 p {
+  margin-inline: auto;
+}
+
+.copy-s6 p {
+  max-width: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: clamp(1.25rem, 3.2cqh, 2rem);
+}
+
+/* Corner header: hidden and inert on the cover, revealed once scrolling starts. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.1rem, 3.4dvh, 2.2rem) clamp(1.25rem, 3vw, 2.75rem);
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0.45s;
+  --header-ink: var(--ink-light);
+  --header-veil: var(--veil-dark);
+}
+
+.site-header[data-ink="dark"] {
+  --header-ink: var(--ink-dark);
+  --header-veil: var(--veil-light);
+}
+
+.site-header.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.brand-mark {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(1.2rem, min(1.5vw, 2.6dvh), 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--header-ink);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* The fixed wordmark crosses every plate and wipe at any aspect ratio; a soft veil keeps it legible on all of them. */
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: -70% -30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--header-veil) 0%, var(--header-veil) 40%, transparent 100%);
+}
+
+.cta {
+  appearance: none;
+  margin: 0;
+  padding: 0.78em 1.4em;
+  border: 1px solid var(--moss);
+  border-radius: 8px;
+  background: var(--moss);
+  color: var(--ink-light);
+  font: 500 1rem/1.2 var(--serif);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cta:hover {
+  background: var(--moss-hover);
+  border-color: var(--moss-hover);
+}
+
+.cta-solid {
+  background: var(--ink-light);
+  border-color: var(--ink-light);
+  color: var(--ink-dark);
+}
+
+.cta-solid:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.brand-mark:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.stage-loader {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  background: var(--bg);
+  color: var(--ink-light);
+  font-size: 1rem;
+  letter-spacing: 0.24em;
+  transition: opacity 0.7s ease;
+}
+
+.stage-loader p {
+  margin: 0;
+}
+
+.stage-loader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notes {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  font-family: var(--serif);
+}
+
+.notes::backdrop {
+  background: rgb(6 12 9 / 0.62);
+}
+
+.notes h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.notes p {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.notes .credit {
+  color: var(--muted);
+}
+
+.notes form {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+/* Portrait up to square: the 16:9 frame overflows sideways, so copy follows the viewport and gets a feathered veil.
+   (Below about 0.95:1 the frame-relative left edges of the cover title and the S4 copy would leave the viewport.) */
+@media (max-aspect-ratio: 1/1) {
+  .cover-title {
+    left: 50%;
+    top: calc((100% - 100cqh) / 2 + 15cqh);
+    transform: translateX(-50%);
+  }
+
+  .cover-line {
+    left: 50%;
+    top: calc((100% - 100cqh) / 2 + 15cqh + clamp(3.5rem, min(11cqw, 18cqh), 11rem) * 1.25);
+    transform: translateX(-50%);
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  .copy,
+  .copy-s2,
+  .copy-s3,
+  .copy-s4,
+  .copy-s5,
+  .copy-s6 {
+    left: calc((100% - 100cqw) / 2 + 7cqw);
+    top: calc((100% - 100cqh) / 2 + 13cqh);
+    width: 86cqw;
+    max-width: none;
+    transform: none;
+    text-align: left;
+  }
+
+  .copy-s6 h2,
+  .copy-s6 p {
+    margin-inline: 0;
+  }
+
+  .copy h2 {
+    width: auto;
+    font-size: 1.75rem;
+  }
+
+  .copy p {
+    width: auto;
+    max-width: none;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .copy::before {
+    content: "";
+    position: absolute;
+    inset: -40% -10%;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--veil) 0%, var(--veil) 45%, transparent 100%);
+  }
+
+}
